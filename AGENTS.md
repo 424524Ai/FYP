@@ -33,6 +33,33 @@ GitHub Issue -> feature branch -> implementation -> testing -> commit -> pull re
 - If a required workflow step is unavailable or prohibited by the user, report the limitation and ask how to proceed rather than bypassing it.
 - Explicit task restrictions, including instructions to perform no Git operations, take precedence over the normal workflow.
 
+## Git Commit & Push Approval Workflow
+
+Codex may carry out future commit and push operations only through this approval workflow. Once implementation, verification, required manual QA, and documentation are complete:
+
+1. Verify the current branch, working tree, changed files, and implementation scope.
+2. Notify the user that the current work is ready for Commit & Push.
+3. Explicitly ask: "Would you like me to commit and push the completed changes?"
+4. Wait for explicit user approval.
+5. After approval, ask: "What commit message would you like to use?" A concise, descriptive English message may be recommended, but the final message must be approved by the user.
+6. Only after receiving approval and the confirmed commit message:
+   - Verify the current branch and changed files again.
+   - Stage only the intended files.
+   - Commit using the exact user-approved commit message.
+   - Push to the corresponding remote branch.
+   - Verify the resulting commit and remote synchronisation.
+7. Return a concise report containing the branch name, commit message, commit hash, committed files, push result, local and remote synchronisation status, final working-tree status, and any warnings or unexpected issues.
+
+Restrictions:
+
+- Never commit or push automatically without explicit user approval.
+- Never choose the final commit message without user confirmation.
+- Never stage unrelated or unexpected files.
+- Never use force push.
+- Never amend existing commits without explicit approval.
+- Never automatically create pull requests, merge branches, delete branches, close GitHub Issues, or create tags or releases.
+- Stop and report unexpected changes or Git failures.
+
 ## Verification and review
 
 - Verify C# compilation and inspect the Unity Console for errors and relevant warnings.
