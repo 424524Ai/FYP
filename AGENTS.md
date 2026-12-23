@@ -93,13 +93,14 @@ Summarize:
 - Six-slot hotbar: completed.
 - Collectible outline: completed.
 - 3D item inspection: completed.
+- Item Use System: completed.
 
 The completed hotbar retains six fixed slots at the bottom center, mouse-wheel cycling through empty slots, a persistent selection highlight, safe full-inventory handling, and existing pickup functionality.
 
-## Next planned feature: Item Use System
+## Completed feature: Item Use System
 
-This is planned scope, not authorization to implement. Follow the inspection, planning, and explicit approval process above before starting.
+The Item Use System is implemented. Selecting the Access Card in the hotbar and interacting with the locked door unlocks it without consuming the card. Existing interaction feedback and inspection compatibility are preserved.
 
-- Inspect the existing inventory, hotbar, inspection, pickup, and interaction systems before proposing item-use behavior.
-- Agree on the gameplay requirements and implementation scope before making changes.
+- Inspect the existing inventory, hotbar, inspection, pickup, and interaction systems before proposing changes to item-use behavior.
+- Agree on new gameplay requirements and implementation scope before making further changes.
 - Preserve the completed hotbar, collectible outline, and item inspection functionality.
