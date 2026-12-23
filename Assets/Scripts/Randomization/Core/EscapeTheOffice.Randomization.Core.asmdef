@@ -1,0 +1,7 @@
+{
+  "name": "EscapeTheOffice.Randomization.Core",
+  "rootNamespace": "EscapeTheOffice.Randomization",
+  "references": [],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

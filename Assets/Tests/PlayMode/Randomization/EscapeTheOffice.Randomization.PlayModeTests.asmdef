@@ -1,0 +1,10 @@
+{
+  "name": "EscapeTheOffice.Randomization.PlayModeTests",
+  "rootNamespace": "EscapeTheOffice.Randomization.Tests",
+  "references": [
+    "EscapeTheOffice.Randomization.Core",
+    "EscapeTheOffice.Randomization.TestSupport"
+  ],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

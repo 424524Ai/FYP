@@ -1,0 +1,15 @@
+{
+  "name": "EscapeTheOffice.Randomization.EditModeTests",
+  "rootNamespace": "EscapeTheOffice.Randomization.Tests",
+  "references": [
+    "EscapeTheOffice.Randomization.Core",
+    "EscapeTheOffice.Randomization.TestSupport"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

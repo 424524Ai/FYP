@@ -1,0 +1,7 @@
+{
+  "name": "EscapeTheOffice.Randomization.TestSupport",
+  "rootNamespace": "EscapeTheOffice.Randomization.Tests",
+  "references": ["EscapeTheOffice.Randomization.Core"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}
