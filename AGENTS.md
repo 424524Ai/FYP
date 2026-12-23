@@ -33,6 +33,33 @@ GitHub Issue -> feature branch -> implementation -> testing -> commit -> pull re
 - If a required workflow step is unavailable or prohibited by the user, report the limitation and ask how to proceed rather than bypassing it.
 - Explicit task restrictions, including instructions to perform no Git operations, take precedence over the normal workflow.
 
+## Git Commit & Push Approval Workflow
+
+Codex may carry out future commit and push operations only through this approval workflow. Once implementation, verification, required manual QA, and documentation are complete:
+
+1. Verify the current branch, working tree, changed files, and implementation scope.
+2. Notify the user that the current work is ready for Commit & Push.
+3. Explicitly ask: "Would you like me to commit and push the completed changes?"
+4. Wait for explicit user approval.
+5. After approval, ask: "What commit message would you like to use?" A concise, descriptive English message may be recommended, but the final message must be approved by the user.
+6. Only after receiving approval and the confirmed commit message:
+   - Verify the current branch and changed files again.
+   - Stage only the intended files.
+   - Commit using the exact user-approved commit message.
+   - Push to the corresponding remote branch.
+   - Verify the resulting commit and remote synchronisation.
+7. Return a concise report containing the branch name, commit message, commit hash, committed files, push result, local and remote synchronisation status, final working-tree status, and any warnings or unexpected issues.
+
+Restrictions:
+
+- Never commit or push automatically without explicit user approval.
+- Never choose the final commit message without user confirmation.
+- Never stage unrelated or unexpected files.
+- Never use force push.
+- Never amend existing commits without explicit approval.
+- Never automatically create pull requests, merge branches, delete branches, close GitHub Issues, or create tags or releases.
+- Stop and report unexpected changes or Git failures.
+
 ## Verification and review
 
 - Verify C# compilation and inspect the Unity Console for errors and relevant warnings.
@@ -66,13 +93,14 @@ Summarize:
 - Six-slot hotbar: completed.
 - Collectible outline: completed.
 - 3D item inspection: completed.
+- Item Use System: completed.
 
 The completed hotbar retains six fixed slots at the bottom center, mouse-wheel cycling through empty slots, a persistent selection highlight, safe full-inventory handling, and existing pickup functionality.
 
-## Next planned feature: Item Use System
+## Completed feature: Item Use System
 
-This is planned scope, not authorization to implement. Follow the inspection, planning, and explicit approval process above before starting.
+The Item Use System is implemented. Selecting the Access Card in the hotbar and interacting with the locked door unlocks it without consuming the card. Existing interaction feedback and inspection compatibility are preserved.
 
-- Inspect the existing inventory, hotbar, inspection, pickup, and interaction systems before proposing item-use behavior.
-- Agree on the gameplay requirements and implementation scope before making changes.
+- Inspect the existing inventory, hotbar, inspection, pickup, and interaction systems before proposing changes to item-use behavior.
+- Agree on new gameplay requirements and implementation scope before making further changes.
 - Preserve the completed hotbar, collectible outline, and item inspection functionality.
