@@ -1,12 +1,13 @@
 # Escape the Office
 ## Game Design Document (GDD)
 
-**Version:** 0.3 — Current Gameplay Controls and Development Status  
+**Version:** 0.4 — Approved Randomisation Design and Office Level Blockout Status  
+**Last Updated:** 23 December 2026  
 **Project Type:** Final Year Project  
 **Platform:** PC  
 **Engine:** Unity 6  
 **Genre:** First-Person Escape Room / Puzzle Game  
-**Status:** Work in Progress
+**Status:** Work in Progress — Office Level Blockout complete; Randomization Foundation approved but not implemented
 
 ---
 
@@ -16,7 +17,7 @@
 
 The player must explore the environment, collect items, discover hidden clues, and solve interconnected puzzles to obtain an Access Card and escape through the main office exit.
 
-The game features a fixed office layout with seed-based randomisation. Certain clues, puzzle codes, and the Access Card's location vary between playthroughs, providing replayability while preserving a consistent puzzle structure.
+The approved design uses seed-based Value Randomization and Location Randomization. Passwords, selected item locations, the Access Card container assignment, and their matching clues vary between playthroughs. The office layout, puzzle progression and prerequisite structure remain fixed; Progression Randomization is outside scope. These randomisation systems are approved future functionality and are not yet implemented.
 
 ### Target Audience
 
@@ -32,7 +33,7 @@ The player is an office employee preparing to leave work on a Friday evening.
 
 However, the company's main exit has unexpectedly become locked, preventing the player from leaving.
 
-The player begins inside the office and receives an introductory message explaining the situation.
+In the approved game flow, the player begins inside the office and receives an introductory message explaining the situation. The introductory message remains planned.
 
 To escape, the player must explore the workplace, uncover clues, solve puzzles, and locate the Access Card required to unlock the exit.
 
@@ -59,7 +60,7 @@ To escape, the player must explore the workplace, uncover clues, solve puzzles, 
 | Left Mouse Button + Drag | Rotate the inspected 3D item | Implemented |
 | Esc | Exit item inspection; pause-menu behaviour is planned | Partially implemented |
 
-The inventory is no longer opened with **Tab**. During normal gameplay, the six-slot hotbar remains visible. The planned Pause Menu will extend the context-sensitive Esc behaviour; it should not be described as implemented yet.
+During normal gameplay, the fixed six-slot hotbar remains visible. Esc exits item inspection; the planned Pause Menu will extend its context-sensitive behaviour and is not implemented yet.
 
 ## 4. Inventory and Item Interaction
 
@@ -71,19 +72,20 @@ Players collect items through the existing world interaction system. Collected i
 - The selected slot is visually highlighted.
 - Collected items are represented by their item data and icons.
 - The inventory enforces its capacity limit and provides independent feedback when full.
-- The earlier Tab-operated inventory panel and its clickable **Select / Inspect** options are no longer part of the current control design.
+- All six slots remain present, including empty slots; pickup updates their displayed contents.
 
 ### Item Selection and Usage
 
 The selected item remains active while the player explores the office. The player aims at an interactable object and presses **E** to interact or attempt to use the selected item.
 
-The first implemented item-use example is the office exit:
+The first implemented item-use example is the existing Main Exit placeholder in Reception:
 
 - The exit door checks the **currently selected** item against its assigned Access Card asset; it does not search the other hotbar slots.
 - An empty or incompatible selection produces the message `Requires an access card`.
 - Selecting the Access Card and pressing E unlocks the door, hides its renderer, disables its blocking collider and displays `Door unlocked` for approximately two seconds.
 - The Access Card is **not consumed**, and the selected slot and highlight are preserved.
-- Other item-use interactions, including any consumable-item rules, remain planned rather than fully implemented.
+- This is a temporary gameplay implementation demonstrating selected-card validation and passage through the exit. It is not the completed puzzle progression, Access Card Reader functionality or Escape Completion.
+- Other item-use interactions, including drawer keys and container access, remain approved future functionality. Any consumable-item rules remain unresolved.
 
 ### 3D Item Inspection
 
@@ -93,29 +95,31 @@ Inspection is separate from using the selected item on environmental objects. Fu
 
 ### Interactable Item Visibility
 
-Collectible items use a cyan, depth-aware outline to help players recognise objects they can pick up. The outline system is implemented, while broader scene-level visibility and occlusion regression testing remains ongoing.
+Collectible items use a cyan, depth-aware outline to help players recognise objects they can pick up. The outline system is implemented. User-performed room and gameplay acceptance evidence is recorded in the development logs; future integrations still require scoped regression verification.
 
 ## 5. Level Design
 
-The game takes place on a single office floor containing five main areas.
+The completed Office Level Blockout contains five main areas on a single office floor.
 
-| Area | Purpose | Access |
+| Area | Purpose in the approved design | Access |
 |---|---|---|
 | Open Office Area | Starting area, exploration and clues | Initially accessible |
 | Meeting Room | Hidden clues and item inspection puzzles | Initially accessible |
-| Storage Room | Items, cabinets and locked containers | Initially accessible |
-| Manager's Office | Computer puzzle and critical information | Locked by keypad |
-| Reception & Main Exit | Final escape location | Reception accessible; exit locked |
+| Server Room | Server equipment, clues and a candidate Access Card container area | Initially accessible |
+| Manager's Office | Computer puzzle and critical information | Initially locked; keypad access is approved future functionality |
+| Reception & Main Exit | Final escape location | Reception accessible; Main Exit initially locked |
 
-The Open Office Area serves as the central exploration space connecting the other areas.
+A U-shaped corridor along the north, west and east sides of the Open Office connects the office areas. The Open Office remains the central exploration space. The office layout stays fixed between playthroughs.
 
-The office layout remains fixed between playthroughs.
+The Manager's Office currently has an active, closed, non-interactive door placeholder. Its keypad-controlled access has not been implemented. The existing Main Exit placeholder supports selected Access Card unlocking, but the final reader and game-completion sequence remain planned.
+
+The accepted environment is a greybox. Final furniture models, glass partitions and doors, environmental art and final lighting are not implemented.
 
 ## 6. Puzzle Design
 
-The game uses **Hybrid Puzzle Progression**.
+The approved game uses **Hybrid Puzzle Progression** with a fixed prerequisite structure.
 
-Players can explore accessible areas freely and solve some puzzles in different orders. However, critical puzzles must be completed to unlock later stages.
+Players can explore initially accessible areas freely. Two early branches can be completed in either order, but the critical gates below must be completed to reach the final Access Card. This connected puzzle chain is approved future functionality, not a description of a currently complete playthrough.
 
 ### Puzzle Types
 
@@ -129,92 +133,161 @@ Players can explore accessible areas freely and solve some puzzles in different 
 
 **Stage 1 — Initial Exploration**
 
-The player explores the accessible office areas and searches for clues.
+The player explores the Open Office Area, Meeting Room, Server Room and Reception, looking for environmental guidance and relevant items.
 
 Two early puzzle branches can be completed in either order:
 
-- Inspecting an item to discover part of a keypad code.
-- Finding and using a key to open a locked drawer containing another part of the code.
+- Find the Inspection Clue Item and use 3D Inspection to obtain the **first two digits** of the Manager's Office keypad password.
+- Find the Drawer Key, unlock a drawer and obtain the **final two digits** of that password.
+
+Environmental clues guide the player towards the relevant items and communicate how the two fragments should be combined.
 
 **Stage 2 — Manager's Office**
 
-The player combines the discovered clues to determine the keypad code and unlock the Manager's Office.
+The player combines the first two and final two digits into the four-digit keypad password and uses it to unlock the Manager's Office.
 
 **Stage 3 — Computer Puzzle**
 
-Inside the Manager's Office, the player solves a computer login puzzle.
+Inside the Manager's Office, the player solves a separate computer login puzzle.
 
-The computer reveals the Access Card's location and the code required to unlock its container.
+The computer provides the **location and complete password** of the designated container holding the Access Card. This information must match the current Run Configuration.
 
 **Stage 4 — Access Card Retrieval**
 
-The player travels to the indicated location and unlocks the corresponding container.
+The player travels to the indicated location, unlocks the designated container using its complete four-digit password, and retrieves the Access Card from inside.
 
 **Stage 5 — Escape**
 
-The player selects the Access Card from the inventory and uses it on the main exit's card reader to complete the game.
+The player selects the Access Card and uses it at the Main Exit to complete the game. The final Access Card Reader and Escape Completion integration remain planned.
 
-Specific puzzle clues, item appearances, and detailed solutions may be refined during development.
+### Password Rules
+
+Both the Manager's Office keypad and Access Card container use **four-digit numeric passwords**.
+
+- Leading zeros are allowed.
+- Repeated digits are allowed.
+- Passwords are represented as strings.
+- The two generated passwords must not be identical.
+- The Manager's Office password is split into its first two and last two digits for the two early branches.
+- All displayed fragments, clues and computer information must match the generated passwords and placements.
+
+The computer login mechanism and its password format remain **TBD**. Exact clue objects, environmental clue content and final container designs also remain **TBD**.
 
 ## 7. Seed-Based Randomisation
 
-The game uses moderate seed-based randomisation to provide variation between playthroughs.
+The approved design uses **Value Randomization** and **Location Randomization** to vary playthroughs while keeping the office layout, puzzle progression and prerequisite structure fixed. **Progression Randomization is outside scope.** Randomisation is not yet implemented.
 
 ### Randomised Elements
 
-| Element | Behaviour |
+| Element | Approved behaviour |
 |---|---|
 | Office Layout | Fixed |
-| Puzzle Structure | Fixed |
-| Keypad Code | Randomised |
-| Selected Clue Locations | Randomised |
-| Access Card Location | Randomised |
-| Final Container Code | Generated for the current game |
-| Computer Information | Updated to match the current configuration |
+| Puzzle Progression and Prerequisite Structure | Fixed |
+| Manager's Office Keypad Password | Seed-based four-digit numeric string |
+| Access Card Container Password | Seed-based four-digit numeric string, different from the keypad password |
+| Drawer Key Location | Seed-based selection from dedicated candidate Spawn Points |
+| Inspection Clue Item Location | Seed-based selection from dedicated candidate Spawn Points |
+| Access Card Container Assignment | Seed-based selection of one designated locked container |
+| Corresponding Clue Content | Derived to match the generated passwords and item assignments |
+| Computer Information | Provides the matching Access Card container location and complete password |
+
+### Dedicated Spawn Points
+
+Use dedicated candidate **Spawn Points for individual randomized items**. Candidate room sets are:
+
+| Item | Approved candidate rooms | Placement requirement |
+|---|---|---|
+| Drawer Key | Open Office Area, Meeting Room, Server Room, Reception | Dedicated candidate points reachable before Manager's Office access |
+| Inspection Clue Item | Open Office Area, Meeting Room, Server Room, Reception | Dedicated candidate points reachable before Manager's Office access |
+| Access Card | Open Office Area, Meeting Room, Server Room | Inside the selected designated locked container |
+
+Spawn Points use stable identifiers independent of hierarchy paths, GameObject names and runtime instance IDs. Candidate ordering must be deterministic before selection.
+
+Exact Spawn Point counts, positions and container locations remain **TBD**. The room sets do not authorise arbitrary placement on every surface.
 
 ### Access Card Locations
 
-The Access Card can appear in one of three predefined areas:
+Only one Access Card container assignment is active per playthrough, in one of these areas:
 
-- Storage Room
-- Meeting Room
 - Open Office Area
+- Meeting Room
+- Server Room
 
-Each area will contain a designated locked container suitable for storing the card.
+The final Access Card must be inside its designated locked container. The Manager's Office computer provides that container's correct location and complete four-digit password.
 
-The computer in the Manager's Office provides the correct container location and access code for the current game.
+The existing accessible AccessCardObject and selected-card exit interaction are temporary gameplay demonstrations. They do not implement this final container-based progression.
 
-Only one Access Card location is active per playthrough.
+### Seed Management and Approved Seed Pool
 
-### Seed Reproducibility
+Seeds are non-negative C# `int` values in the inclusive range **0 to 2,147,483,647**.
 
-The same Seed must produce the same randomised game configuration.
+The released game uses a curated **Approved Seed Pool**:
 
-Starting a New Game generates a new Seed, while restarting the current game reuses the existing Seed.
+- **New Game** randomly selects an approved seed. It avoids immediately repeating the previous run's seed when another approved seed exists.
+- A pool containing only one seed permits repetition.
+- An empty approved pool prevents released gameplay from starting.
+- **Custom Seed** accepts only approved seeds. Invalid values and unapproved manual seeds are rejected.
+- **Restart** preserves the current seed and configuration identity while resetting gameplay progress.
+- Previous-seed tracking is limited to the current game process.
+- Explicit development mode may generate and investigate unapproved candidate seeds.
 
-Manual Seed entry may be provided as a development and testing feature.
+Different seeds are not guaranteed to produce unique passwords or configurations. Candidate generation and validation do not automatically approve a seed for release.
 
-### Solvability
+### Seed Reproducibility and Versioning
 
-The randomisation system must preserve a valid path to completion.
+Track three independent versions, each initially starting at **1** when implemented:
 
-Key rules include:
+- `GeneratorVersion`
+- `RulesVersion`
+- `CatalogueVersion`
+
+Identical seeds, generator versions, generation rules and candidate catalogues must produce identical configurations within the supported generation version. Isolated deterministic random generation and stable candidate ordering must prevent unrelated random operations from affecting results.
+
+Cross-version reproduction is not guaranteed. Changes affecting generated configurations require revalidation of affected approved seeds. Historical algorithm compatibility and automatic configuration migration are outside scope.
+
+The exact random algorithm remains subject to implementation planning.
+
+### Configuration Validation and Solvability
+
+Use predefined, rule-based validation rather than a general-purpose puzzle progression solver.
+
+The complete game must preserve a valid path to completion:
 
 - Critical items must be placed in reachable locations.
-- Randomised clues must match their corresponding puzzle solutions.
-- Puzzle dependencies must not create circular requirements.
-- Computer information must match the Access Card's actual location and container code.
-- The player must always be able to obtain the Access Card and reach the exit.
+- The Drawer Key and Inspection Clue Item must be obtainable before the Manager's Office gate.
+- Randomised clue fragments must match the Manager's Office password and their intended order.
+- The keypad and container passwords must satisfy the four-digit rules and differ from one another.
+- Dependencies must not create circular requirements.
+- Computer information must match the selected Access Card container and its password.
+- The final Access Card must be obtainable from that container, and the player must be able to reach the Main Exit.
 
-Predefined placement rules will constrain randomisation. Additional automated solvability validation may be developed as the system progresses.
+Basic configuration validation is part of Randomization Foundation. Complete rule-based solvability validation is deferred until the puzzle chain and placement rules are stable. Initial validation and export results must explicitly identify full solvability as **NotEvaluated**; basic validation success is not a full-solvability claim.
+
+### Candidate Seed Screening and Approval
+
+The final seed-screening workflow is:
+
+1. Batch candidate seed generation.
+2. Automated configuration validation.
+3. Automated rule-based solvability validation.
+4. AI-assisted screening using user-defined acceptance and rejection criteria.
+5. User-performed manual playtesting.
+6. Explicit user approval.
+7. Inclusion in the Approved Seed Pool.
+
+AI-assisted screening is an external development workflow, not an in-game AI feature. It does not replace manual playtesting or final user approval.
+
+Exact screening criteria, candidate seed counts and approved seed counts remain **TBD**, to be determined after the puzzle chain and randomization rules are stable.
 
 ## 8. Win and Failure Conditions
 
+The following complete-game behaviour is approved future functionality. Timer, Pause Menu, complete New Game/Restart reset and Completion Screen are not implemented. Unlocking the existing Main Exit placeholder alone does not demonstrate a completed escape sequence.
+
 ### Win Condition
 
-The player wins by obtaining the Access Card and successfully using it to unlock the main office exit.
+The player wins by obtaining the Access Card through the required puzzle progression and successfully using it at the Main Exit.
 
-The game then displays a completion screen showing the player's escape time and the current Seed.
+The game then displays a completion screen showing the player's escape time and the current seed.
 
 ### Failure Conditions
 
@@ -226,7 +299,7 @@ Incorrect puzzle answers and incompatible item interactions provide feedback wit
 
 A count-up timer records the player's escape time.
 
-The timer continues during inventory management, item inspection, and puzzle interactions.
+The timer continues during hotbar item selection, item inspection and puzzle interactions.
 
 Opening the Pause Menu pauses the timer.
 
@@ -236,26 +309,30 @@ The timer stops when the player successfully escapes.
 
 Restarting the game:
 
-- Retains the current Seed.
+- Retains the current seed and Run Configuration identity.
 - Resets the timer.
 - Resets the player's position.
 - Clears the inventory.
 - Restores puzzle and door states.
-- Restores collected items to their original locations.
+- Restores collected items to the initial locations selected by the current configuration.
 
-Starting a New Game creates a new randomised configuration.
+Starting a New Game selects an approved seed according to the pool and immediate-repeat rules in Section 7, then generates the corresponding configuration. Previous-seed tracking lasts only for the current game process.
+
+Complete run-state reset remains deferred beyond the initial Randomization Foundation.
 
 ## 9. User Interface
 
-The planned user interface includes:
+The user interface includes implemented elements and approved future interfaces:
 
 - **Gameplay HUD:** Crosshair and interaction prompts are implemented; timer remains planned.
-- **Six-Slot Hotbar (implemented):** Always-visible inventory slots, item icons and selected-slot highlight; mouse-wheel selection.
-- **3D Inspection Interface (implemented):** F to inspect, left-mouse drag to rotate, Esc to exit.
-- **Keypad Interface:** Numerical code entry and feedback.
-- **Computer Interface:** Login puzzle and information display.
-- **Pause Menu:** Resume, Restart, and navigation options.
-- **Completion Screen:** Escape time, Seed, and replay options.
+- **Six-Slot Hotbar (implemented):** Always-visible fixed slots, item icons and selected-slot highlight; mouse-wheel selection including empty slots.
+- **3D Inspection Interface (implemented):** F to inspect, left-mouse drag to rotate, Esc to exit with normal input restored.
+- **Interaction Feedback (implemented):** Temporary selected-item rejection and successful-unlock messages.
+- **Keypad Interface (planned):** Four-digit numeric password entry and feedback.
+- **Computer Interface (planned):** Separate login puzzle and matching container information.
+- **New Game / Custom Seed Interface (planned):** Approved-seed selection and validation feedback; the Main Menu seed-selection UI is deferred beyond Randomization Foundation.
+- **Pause Menu (planned):** Resume, Restart, and navigation options.
+- **Completion Screen (planned):** Escape time, current seed, and replay options.
 
 UI interactions must manage mouse visibility and player controls appropriately.
 
@@ -263,9 +340,11 @@ UI interactions must manage mouse visibility and player controls appropriately.
 
 ### Visual Style
 
-**TBD**
+The approved direction is a **modern corporate office**, with glass partitions and modern office furniture.
 
-The final art direction, lighting style, materials, and environmental details will be determined during development.
+The current five-area office and U-shaped corridor use simple greybox geometry and placeholder materials. Final glass materials, transparent partitions/doors, furniture models, environmental art and final lighting are not yet implemented.
+
+Lighting leakage and shadow artefact corrections, formal lighting optimisation and detailed environmental presentation remain deferred to the Lighting & Atmosphere stage.
 
 ### Audio Design
 
@@ -301,55 +380,117 @@ The game is planned around the following systems:
 - Timer and Pause Management
 - Win Condition and Completion UI
 
-These systems will be implemented and refined incrementally.
+These systems are implemented and refined incrementally. Section 12 distinguishes completed systems from approved future functionality.
+
+### Run Configuration and Mutable Run State
+
+Generate all declared randomized gameplay data **before applying it to the scene**.
+
+**Run Configuration** is the single source of truth for generated values, including passwords, corresponding clues/information and item/container assignments. It remains unchanged throughout a run.
+
+Mutable gameplay progress is separate from Run Configuration. Existing gameplay systems remain authoritative for their respective runtime state; do not introduce a duplicate inventory or unnecessary global managers.
+
+Separate pure C# generation and validation logic from Unity-dependent scene operations. Use isolated deterministic random generation, stable candidate ordering and explicit generation rules. The exact random algorithm remains subject to implementation planning.
+
+The seed and `GeneratorVersion`, `RulesVersion`, `CatalogueVersion` identify the supported configuration context, as specified in Section 7. Restart must preserve that configuration identity.
+
+### Proposed Architecture
+
+| Proposed class | Responsibility |
+|---|---|
+| ApprovedSeedPool | Curated approved seeds and released-game membership rules |
+| GameSessionManager | Own the selected seed and current configuration; coordinate session initialization |
+| RunConfigurationGenerator | Pure C# generation of the declared randomized data |
+| RunConfiguration | Unchanged generated values and assignments for the run |
+| RunConfigurationValidator | Basic rule-based configuration checks and explicit validation results |
+| ItemSpawnPoint | Unity authoring data for a dedicated item candidate, stable ID and placement Transform |
+| ItemSpawner | Apply the selected configuration to Unity scene items |
+| Future rule-based SolvabilityValidator | Validate the actual fixed puzzle prerequisites and completion rules once stable |
+
+These names describe the proposed architecture and may be refined during implementation planning. They do not represent classes already implemented.
+
+### Randomization Foundation — Approved Initial Scope
+
+The initial implementation includes:
+
+- Seed management foundation.
+- Run Configuration data model.
+- Deterministic password generation.
+- Dedicated Spawn Point selection.
+- Basic configuration validation.
+- Automated Edit Mode tests.
+- Single-seed JSON export.
+- Unity scene integration using the existing AccessCardObject as a temporary placement demonstration.
+
+The Access Card placement demonstration is not the final locked-container puzzle. Initial validation and JSON export results must explicitly identify full solvability as **NotEvaluated**.
+
+Defer full puzzle integration, complete solvability validation, batch seed screening, final Approved Seed Pool population, Main Menu seed-selection UI and complete New Game/Restart state reset.
+
+The approved foundation scope is not a claim that implementation or automated tests have already been completed.
 
 ## 12. Development Status
 
-*Status snapshot: 20 November 2026. This section describes the current Unity implementation rather than the earlier GDD prototype.*
+*Status snapshot: 23 December 2026. Completed implementation, approved future functionality and unresolved design details are distinguished below.*
 
 ### Implemented
 
 - First-person movement, mouse look, character collision and grounded movement.
-- Raycast-based interaction, E-key interaction and contextual prompts.
+- Raycast-based interaction, E-key interaction, crosshair and contextual prompts.
 - Item pickup and inventory storage with six-slot capacity handling.
-- Always-visible six-slot hotbar, mouse-wheel item selection and selection highlighting.
+- Always-visible six-slot fixed hotbar, mouse-wheel selection including empty slots, and selection highlighting.
 - Item icons and associated item data.
-- F-key 3D item inspection, mouse-drag rotation and Esc to exit inspection.
+- F-key 3D inspection, left-mouse drag rotation, Esc exit and input/cursor restoration.
 - Cyan depth-aware outlines for collectible items.
 - Selected-item use through the existing interaction system.
-- Access Card exit interaction: selected-card validation, door unlock, renderer/collider disabling and temporary success/rejection feedback.
-- Initial compilation, incremental code review and read-only QA checks for the Item Use System; nine core user-performed Play Mode observations reported as passing.
+- Temporary Main Exit interaction: selected Access Card validation, renderer/collider disabling, independent success/rejection feedback and card preservation.
+- Completed, accepted Office Level Blockout: Open Office Area, Meeting Room, Server Room, Manager's Office, Reception & Main Exit and the U-shaped corridor.
+- Existing ExitDoor migration to Reception, original southern doorway closure and bounded temporary exterior landing.
+- Closed, non-interactive Manager's Office door placeholder reserved for future keypad integration.
 
-### In Progress / Partially Verified
+The Office Level Blockout phase is complete and merged into main. Recorded individual room acceptance remains the runtime evidence; Reception & Main Exit has **41/41 user-performed manual QA passes**. Manager's Office final visual acceptance is qualitative and must not be converted into invented individual test results.
 
-- Regression and edge-case testing for item use, inspection, hotbar behaviour, outline occlusion and interaction boundaries.
-- Office scene layout and room content; the current exit interaction exists, but the full five-area office level is not yet complete.
-- Windows standalone build and end-to-end release verification.
+The completed overall static code review identified no actionable P0–P3 defects introduced by the reviewed blockout branch. Subsequent cleanup removed the obsolete TestDocument scene object. Historical QA reports and the acknowledged TestDocument reproduction-evidence gap remain unchanged.
 
-### Planned
+### Partially Verified / Deferred Verification
 
-- Locked drawers, keys, containers and connected clue progression.
-- Manager's Office keypad and computer puzzles.
-- Full five-area office environment and final puzzle content.
-- Seed-based randomisation and solvability validation.
-- Timer, Pause Menu, New Game / Restart and game-state reset.
-- Win-condition integration and Completion Screen.
-- Final UI styling, visual art direction, lighting, audio and external playtesting.
+- Existing feature and room acceptance covers the recorded scenarios; it does not imply every edge case or future integration has been tested.
+- Lighting leakage and shadow artefacts remain known deferred work, not resolved by greybox acceptance.
+- Standalone Windows build, formal profiling and end-to-end release verification remain outstanding.
+- No additional overall qa-tester assessment or comprehensive blockout manual QA round is required under the recorded phase-finalisation decision. This does not mark skipped verification as passed.
 
-The previous Tab-based inventory panel is **superseded** by the always-visible hotbar. The original GDD's description of item selection and inspection through a clickable inventory panel no longer represents the implemented controls.
+### Approved Future Functionality — Not Yet Implemented
+
+- Randomization Foundation as scoped in Section 11.
+- Locked drawers, Drawer Key, Inspection Clue Item, designated Access Card containers and connected clue progression.
+- Manager's Office keypad and separate computer login puzzle.
+- Full rule-based solvability validation and the approved seed-screening workflow.
+- Curated released-game Approved Seed Pool, random approved-seed selection and approved-only Custom Seed UI.
+- Timer, Pause Menu, complete New Game/Restart and coordinated run-state reset.
+- Access Card Reader, Escape Completion and Completion Screen.
+- Final furniture/environmental art, glass materials, lighting, UI styling, audio and external playtesting.
+
+The current Access Card and Main Exit behaviour is a temporary gameplay implementation. A complete escape sequence, timer, completion screen and randomization system are not implemented.
 
 ## 13. Future Development
 
-The following areas require further design or refinement:
+The following details require further design or implementation planning:
 
-- Detailed office layout and environmental assets.
-- Exact puzzle content and clue placement.
-- Visual and audio direction.
-- UI presentation and accessibility.
-- Randomisation implementation and testing.
-- Final development scope and prioritisation.
+- Exact computer login mechanism and computer password format.
+- Exact Inspection Clue Item, drawer clue, environmental guidance and fragment-combination presentation.
+- Final drawer/container designs and Access Card container locations.
+- Exact dedicated Spawn Point counts and positions within the approved candidate rooms.
+- Exact deterministic random algorithm and implementation details.
+- Seed-screening acceptance/rejection criteria, candidate batch counts and final approved seed count.
+- Final environmental assets, glass materials and detailed visual presentation within the approved modern corporate direction.
+- Audio direction, UI presentation and accessibility.
+- Randomisation integration/testing and complete run-state reset.
+- Revised development scheduling and prioritisation.
+
+The approved next development task is **Randomization Foundation**. Full puzzle integration, complete solvability validation and final seed-pool curation remain later work.
 
 ## 14. Development Sprint Plan (November 2026 – March 2027)
+
+> **Roadmap pending revision — 23 December 2026:** The Office Level Blockout is complete and the Randomization System design and technical architecture have been approved. The existing dates, sprint schedule, milestones and sequencing guidance below are preserved without revision. They are the historical published plan, not an updated delivery forecast. In particular, the earlier fixed-chain-first sequencing has not yet been reconciled with the approved next task, Randomization Foundation. A revised roadmap requires a separate planning decision.
 
 ### Schedule and delivery policy
 
@@ -419,4 +560,4 @@ This disclosure describes the development process to date and will be updated if
 
 ---
 
-**Document Status:** Working GDD — Sprint plan approved on 20 November 2026; subject to controlled revision as development progresses.
+**Document Status:** Working GDD v0.4 — Last updated 23 December 2026. Randomization design and architecture approved; implementation remains pending. The sprint plan approved on 20 November 2026 is preserved and marked pending revision.
