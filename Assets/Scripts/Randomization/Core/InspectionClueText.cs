@@ -1,7 +1,7 @@
 // Formats existing immutable fragments without generating values or changing shared item assets.
 namespace EscapeTheOffice.Randomization
 {
-    public enum InspectionClueSource { FirstTwoDigits, LastTwoDigits }
+    public enum InspectionClueSource { FirstTwoDigits = 0, LastTwoDigits = 1, DepartmentHint = 2 }
 
     public static class InspectionClueText
     {
@@ -25,6 +25,13 @@ namespace EscapeTheOffice.Randomization
                     label = "First two digits: "; fragment = configuration.FirstTwoDigits; break;
                 case InspectionClueSource.LastTwoDigits:
                     label = "Last two digits: "; fragment = configuration.LastTwoDigits; break;
+                case InspectionClueSource.DepartmentHint:
+                    if (!RunConfigurationValidator.IsDepartmentClueValid(configuration.DepartmentClue, configuration.FirstTwoDigits))
+                        return false;
+                    text = "Manager's Office\nAccess Code - Part A\nDepartment:\n" +
+                        Departments.NameFor(configuration.DepartmentClue.TargetDepartmentId) +
+                        "\nUse its code from the\nReception directory.";
+                    return true;
                 default: return false;
             }
             text = "Manager's Office\nDoor access code\n" + label + fragment;

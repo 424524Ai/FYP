@@ -32,7 +32,32 @@ namespace EscapeTheOffice.Randomization
             }
             return new RunConfiguration(seed, ConfigurationVersions.Generator, ConfigurationVersions.Rules,
                 catalogue.Version, ConfigurationVersions.CurrentScenario, managerText, containerText,
-                managerText.Substring(0, 2), managerText.Substring(2, 2), placements);
+                managerText.Substring(0, 2), managerText.Substring(2, 2), placements,
+                GenerateDepartmentClue(seed, managerText.Substring(0, 2)));
+        }
+
+        public static DepartmentClueConfiguration GenerateDepartmentClue(int seed, string correctCode)
+        {
+            if (!RunConfigurationValidator.IsDepartmentCode(correctCode))
+                throw new ArgumentException("Department code must contain two ASCII digits.", nameof(correctCode));
+            var random = DeterministicRandom.ForSeed(seed, DeterministicRandom.DepartmentStream);
+            string target = Departments.All[(int)random.NextBounded((uint)Departments.All.Count)].Id;
+            var remaining = Enumerable.Range(0, 100)
+                .Select(v => v.ToString("D2", CultureInfo.InvariantCulture)).Where(v => v != correctCode).ToList();
+            var assignments = new List<DepartmentCodeAssignment>();
+            foreach (var department in Departments.All)
+            {
+                if (department.Id == target)
+                    assignments.Add(new DepartmentCodeAssignment(department.Id, correctCode));
+                else
+                {
+                    // Draw without replacement, in the fixed catalogue order.
+                    int index = (int)random.NextBounded((uint)remaining.Count);
+                    assignments.Add(new DepartmentCodeAssignment(department.Id, remaining[index]));
+                    remaining.RemoveAt(index);
+                }
+            }
+            return new DepartmentClueConfiguration(target, assignments);
         }
     }
 }

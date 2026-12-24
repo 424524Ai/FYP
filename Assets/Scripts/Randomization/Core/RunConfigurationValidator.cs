@@ -33,6 +33,21 @@ namespace EscapeTheOffice.Randomization
                 value.All(c => c >= '0' && c <= '9');
         }
 
+        public static bool IsDepartmentCode(string value) => value != null && value.Length == 2 &&
+            value.All(c => c >= '0' && c <= '9');
+
+        public static bool IsDepartmentClueValid(DepartmentClueConfiguration clue, string correctCode)
+        {
+            if (clue == null || !IsDepartmentCode(correctCode) || Departments.NameFor(clue.TargetDepartmentId) == null ||
+                clue.Assignments == null || clue.Assignments.Count != Departments.All.Count) return false;
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            var codes = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var row in clue.Assignments)
+                if (row == null || Departments.NameFor(row.DepartmentId) == null || !ids.Add(row.DepartmentId) ||
+                    !IsDepartmentCode(row.Code) || !codes.Add(row.Code)) return false;
+            return clue.Assignments.Single(a => a.DepartmentId == clue.TargetDepartmentId).Code == correctCode;
+        }
+
         public static bool IsAllowedRoom(string itemId, string roomId)
         {
             bool common = roomId == RoomIds.OpenOffice || roomId == RoomIds.MeetingRoom ||
@@ -107,6 +122,8 @@ namespace EscapeTheOffice.Randomization
             if (!managerValid || config.FirstTwoDigits != config.ManagerKeypadPassword.Substring(0, 2) ||
                 config.LastTwoDigits != config.ManagerKeypadPassword.Substring(2, 2))
                 errors.Add("Keypad clue fragments do not match.");
+            if (!IsDepartmentClueValid(config.DepartmentClue, config.FirstTwoDigits))
+                errors.Add("Department clue data is missing or invalid.");
 
             if (config.Placements == null) errors.Add("Item assignments are required.");
             else

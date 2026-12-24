@@ -155,10 +155,10 @@ namespace EscapeTheOffice.Randomization.Tests
         public void VersionsAndScenarioAreExplicit()
         {
             var c = RunConfigurationGenerator.Generate(0, TestData.Catalogue());
-            Assert.That(c.GeneratorVersion, Is.EqualTo(1));
-            Assert.That(c.RulesVersion, Is.EqualTo(2));
-            Assert.That(c.CatalogueVersion, Is.EqualTo(2));
-            Assert.That(c.ScenarioId, Is.EqualTo("KeyAndLockedDrawerDemo"));
+            Assert.That(c.GeneratorVersion, Is.EqualTo(2));
+            Assert.That(c.RulesVersion, Is.EqualTo(3));
+            Assert.That(c.CatalogueVersion, Is.EqualTo(3));
+            Assert.That(c.ScenarioId, Is.EqualTo("DepartmentCrossReferenceDemo"));
         }
     }
 }

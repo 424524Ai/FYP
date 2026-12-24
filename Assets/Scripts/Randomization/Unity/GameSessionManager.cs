@@ -15,6 +15,7 @@ namespace EscapeTheOffice.Randomization.Unity
         [SerializeField] private ItemSpawner itemSpawner;
         [SerializeField] private Behaviour[] startupInputComponents = new Behaviour[0];
         [SerializeField] private InventoryUI hotbar;
+        [SerializeField] private DepartmentDirectoryPresenter departmentDirectory;
 
         private static int? previousSeed;
         public RunConfiguration CurrentConfiguration { get; private set; }
@@ -49,6 +50,9 @@ namespace EscapeTheOffice.Randomization.Unity
                 string status, error;
                 if (!TryBuildPreview(out configuration, out validation, out status, out error))
                     throw new InvalidOperationException(error);
+                // Build and validate every directory mesh before any item Transform is moved.
+                if (!departmentDirectory.TryPrepare(configuration, out error))
+                    throw new InvalidOperationException(error);
                 if (!itemSpawner.TryApply(configuration, out error))
                     throw new InvalidOperationException(error);
                 CurrentConfiguration = configuration;
@@ -66,6 +70,7 @@ namespace EscapeTheOffice.Randomization.Unity
             catch (Exception exception)
             {
                 StartupError = exception.Message;
+                if (departmentDirectory != null) departmentDirectory.Clear();
                 // Fail closed; do not restore gameplay input after rejected initialization.
                 // Also cover a damaged gate list; discovery here never participates in generation.
                 foreach (var root in gameObject.scene.GetRootGameObjects())
@@ -124,6 +129,8 @@ namespace EscapeTheOffice.Randomization.Unity
                 if (!validation.IsValid) throw new InvalidOperationException(string.Join(" ", validation.Errors));
                 if (!itemSpawner.TryPreflight(configuration, out error))
                     throw new InvalidOperationException(error);
+                if (departmentDirectory == null || !departmentDirectory.CanInitialize(configuration, out error))
+                    throw new InvalidOperationException(error ?? "Department Directory reference is missing.");
                 return true;
             }
             catch (Exception exception)

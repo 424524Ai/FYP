@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a938bd28328fdf64d954aa0801d76a5a, type: 3}
   m_Name: ApprovedSeedPool
   m_EditorClassIdentifier: Assembly-CSharp::EscapeTheOffice.Randomization.Unity.ApprovedSeedPool
-  generatorVersion: 1
-  rulesVersion: 2
-  catalogueVersion: 2
+  generatorVersion: 2
+  rulesVersion: 3
+  catalogueVersion: 3
   seeds: 

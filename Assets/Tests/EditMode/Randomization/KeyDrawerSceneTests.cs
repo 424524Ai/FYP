@@ -36,12 +36,12 @@ namespace EscapeTheOffice.Randomization.Tests
         }
 
         [Test]
-        public void SevenPointsAndTwoCanonicalBindingsExcludeFixedNote()
+        public void ElevenPointsAndThreeCanonicalBindingsExcludeFixedNote()
         {
             var spawner = all.Select(t => t.GetComponent(StartupFixture.GameplayType("EscapeTheOffice.Randomization.Unity.ItemSpawner"))).Single(c => c != null);
             var so = new SerializedObject(spawner);
-            Assert.That(so.FindProperty("spawnPoints").arraySize, Is.EqualTo(7));
-            Assert.That(so.FindProperty("items").arraySize, Is.EqualTo(2));
+            Assert.That(so.FindProperty("spawnPoints").arraySize, Is.EqualTo(11));
+            Assert.That(so.FindProperty("items").arraySize, Is.EqualTo(3));
             Assert.That(so.FindProperty("items").GetArrayElementAtIndex(0).FindPropertyRelative("itemData").objectReferenceValue, Is.SameAs(InspectionFixture.Asset("AccessCard")));
             Assert.That(so.FindProperty("items").GetArrayElementAtIndex(1).FindPropertyRelative("itemData").objectReferenceValue, Is.SameAs(InspectionFixture.Asset("DrawerKey")));
         }
@@ -52,7 +52,7 @@ namespace EscapeTheOffice.Randomization.Tests
             var controller = all.Select(t => t.GetComponent(StartupFixture.GameplayType("ItemInspectionController"))).Single(c => c != null);
             var so = new SerializedObject(controller);
             Assert.That(so.FindProperty("gameSession").objectReferenceValue, Is.Not.Null);
-            Assert.That(so.FindProperty("clueBindings").arraySize, Is.EqualTo(1));
+            Assert.That(so.FindProperty("clueBindings").arraySize, Is.EqualTo(2));
             var binding = so.FindProperty("clueBindings").GetArrayElementAtIndex(0);
             Assert.That(binding.FindPropertyRelative("item").objectReferenceValue, Is.SameAs(InspectionFixture.Asset("DrawerNote")));
             Assert.That(binding.FindPropertyRelative("source").enumValueIndex, Is.EqualTo((int)InspectionClueSource.LastTwoDigits));

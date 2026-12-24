@@ -9,9 +9,10 @@ namespace EscapeTheOffice.Randomization
 {
     public sealed class DeterministicRandom
     {
-        // These stream numbers are part of GeneratorVersion 1's output contract.
+        // Version 2 preserves streams 54/55 and adds independent department data on 56.
         public const ulong PasswordStream = 54UL;
         public const ulong PlacementStream = 55UL;
+        public const ulong DepartmentStream = 56UL;
         private ulong state;
         private readonly ulong increment;
 

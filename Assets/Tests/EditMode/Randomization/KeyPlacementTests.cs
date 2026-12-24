@@ -53,10 +53,10 @@ namespace EscapeTheOffice.Randomization.Tests
         {
             var config = RunConfigurationGenerator.Generate(0, TestData.PuzzleCatalogue());
             Assert.That(config.Placements.Select(p => p.ItemId), Is.EquivalentTo(new[] { ItemIds.AccessCard, ItemIds.DrawerKey }));
-            Assert.That(config.GeneratorVersion, Is.EqualTo(1));
-            Assert.That(config.RulesVersion, Is.EqualTo(2));
-            Assert.That(config.CatalogueVersion, Is.EqualTo(2));
-            Assert.That(config.ScenarioId, Is.EqualTo("KeyAndLockedDrawerDemo"));
+            Assert.That(config.GeneratorVersion, Is.EqualTo(2));
+            Assert.That(config.RulesVersion, Is.EqualTo(3));
+            Assert.That(config.CatalogueVersion, Is.EqualTo(3));
+            Assert.That(config.ScenarioId, Is.EqualTo("DepartmentCrossReferenceDemo"));
         }
 
         [Test]
