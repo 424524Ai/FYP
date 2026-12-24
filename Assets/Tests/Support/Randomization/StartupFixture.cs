@@ -23,6 +23,7 @@ namespace EscapeTheOffice.Randomization.Tests
         public readonly Behaviour[] Input;
         public readonly Behaviour Hotbar;
         public readonly ScriptableObject Canonical;
+        public readonly Component Directory;
         private readonly List<ScriptableObject> ownedData = new List<ScriptableObject>();
         private readonly bool preview;
 
@@ -69,6 +70,14 @@ namespace EscapeTheOffice.Randomization.Tests
             Set(Session, "itemSpawner", Spawner);
             Set(Session, "startupInputComponents", Input);
             Set(Session, "hotbar", Hotbar);
+            var directory = Child("DepartmentDirectory");
+            var anchor = Child("DirectoryTextAnchor"); anchor.transform.SetParent(directory.transform, false);
+            var board = Child("Backplate"); board.transform.SetParent(directory.transform, false);
+            board.AddComponent<MeshFilter>(); var renderer = board.AddComponent<MeshRenderer>();
+            var presenter = directory.AddComponent(GameplayType("DepartmentDirectoryPresenter"));
+            Directory = presenter;
+            Set(presenter, "textAnchor", anchor.transform); Set(presenter, "backplate", renderer);
+            Set(Session, "departmentDirectory", presenter);
         }
 
         public static Type GameplayType(string name) => Type.GetType(name + ", Assembly-CSharp", true);
@@ -146,6 +155,24 @@ namespace EscapeTheOffice.Randomization.Tests
             var child = new GameObject(name);
             child.transform.SetParent(Root.transform, false);
             return child;
+        }
+
+        public Transform AddSecurityMemoCandidates()
+        {
+            var data=InspectionFixture.Asset("SecurityMemo");
+            var memo=Pickup("Original SecurityMemoObject",data,new Vector3(-5.65f,1.203f,2.2f));
+            var points=new[]
+            {
+                Point("inspection_clue.open_office.filing_cabinet_02",RoomIds.OpenOffice,data,new Vector3(-5.65f,1.203f,2.2f)),
+                Point("inspection_clue.meeting_room.storage_cabinet",RoomIds.MeetingRoom,data,new Vector3(2.8f,1.203f,13.1f)),
+                Point("inspection_clue.server_room.ups_top",RoomIds.ServerRoom,data,new Vector3(-14f,1.203f,-2.1f)),
+                Point("inspection_clue.reception.reception_desk_west",RoomIds.Reception,data,new Vector3(9.95f,1.103f,1.5f))
+            };
+            var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+            var existingPoints=((Array)Spawner.GetType().GetField("spawnPoints",flags).GetValue(Spawner)).Cast<Behaviour>();
+            var existingItems=((Array)Spawner.GetType().GetField("items",flags).GetValue(Spawner)).Cast<object>();
+            SetBindings(existingPoints.Concat(points),existingItems.Concat(new[]{Binding(data,memo)}).ToArray());
+            return memo;
         }
 
         private Transform Pickup(string name, ScriptableObject data, Vector3 position)

@@ -20,9 +20,9 @@ namespace EscapeTheOffice.Randomization.Tests
         public readonly Camera Camera;
         private readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
 
-        public InspectionFixture()
+        public InspectionFixture(int seed = 0)
         {
-            Startup = new StartupFixture(0);
+            Startup = new StartupFixture(seed);
             Controller = Startup.Input[3];
             Inventory = Child("Inventory").AddComponent(StartupFixture.GameplayType("Inventory"));
             Pivot = Child("ModelPivot").transform;
@@ -45,7 +45,7 @@ namespace EscapeTheOffice.Randomization.Tests
             StartupFixture.Set(Controller, "modelPivot", Pivot);
             StartupFixture.Set(Controller, "gameSession", Startup.Session);
             Startup.Root.SetActive(true);
-            Configure(Startup.Generate(0));
+            Configure(Startup.Generate(seed));
         }
 
         public GameObject Child(string name, bool rect = false)
@@ -78,7 +78,7 @@ namespace EscapeTheOffice.Randomization.Tests
             Bind(item, dynamic);
         }
 
-        public void Bind(ScriptableObject item, bool dynamic)
+        public void Bind(ScriptableObject item, bool dynamic, InspectionClueSource source = InspectionClueSource.LastTwoDigits)
         {
             var type = StartupFixture.GameplayType("InspectionClueBinding");
             var array = Array.CreateInstance(type, dynamic ? 1 : 0);
@@ -86,7 +86,7 @@ namespace EscapeTheOffice.Randomization.Tests
             {
                 var binding = Activator.CreateInstance(type);
                 StartupFixture.Set(binding, "item", item);
-                StartupFixture.Set(binding, "source", InspectionClueSource.LastTwoDigits);
+                StartupFixture.Set(binding, "source", source);
                 array.SetValue(binding, 0);
             }
             StartupFixture.Set(Controller, "clueBindings", array);

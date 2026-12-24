@@ -13,6 +13,20 @@ namespace EscapeTheOffice.Randomization
     }
 
     [Serializable]
+    public sealed class DepartmentAssignmentDto
+    {
+        public string departmentId;
+        public string code;
+    }
+
+    [Serializable]
+    public sealed class DepartmentClueDto
+    {
+        public string targetDepartmentId;
+        public DepartmentAssignmentDto[] assignments;
+    }
+
+    [Serializable]
     public sealed class RunConfigurationDto
     {
         public int seed;
@@ -25,6 +39,7 @@ namespace EscapeTheOffice.Randomization
         public string firstTwoDigits;
         public string lastTwoDigits;
         public PlacementDto[] placements;
+        public DepartmentClueDto departmentClue;
     }
 
     [Serializable]
@@ -66,6 +81,12 @@ namespace EscapeTheOffice.Randomization
                     accessCardContainerPassword = config.AccessCardContainerPassword,
                     firstTwoDigits = config.FirstTwoDigits,
                     lastTwoDigits = config.LastTwoDigits,
+                    departmentClue = config.DepartmentClue == null ? null : new DepartmentClueDto
+                    {
+                        targetDepartmentId = config.DepartmentClue.TargetDepartmentId,
+                        assignments = config.DepartmentClue.Assignments?.Select(a => a == null ? null :
+                            new DepartmentAssignmentDto { departmentId = a.DepartmentId, code = a.Code }).ToArray()
+                    },
                     placements = config.Placements?.Select(p => p == null ? null : new PlacementDto
                     { itemId = p.ItemId, spawnPointId = p.SpawnPointId, roomId = p.RoomId }).ToArray()
                 },
@@ -85,7 +106,10 @@ namespace EscapeTheOffice.Randomization
                 dto.catalogueVersion, dto.scenarioId, dto.managerKeypadPassword,
                 dto.accessCardContainerPassword, dto.firstTwoDigits, dto.lastTwoDigits,
                 dto.placements?.Select(p => p == null ? null :
-                    new ItemPlacement(p.itemId, p.spawnPointId, p.roomId)));
+                    new ItemPlacement(p.itemId, p.spawnPointId, p.roomId)),
+                dto.departmentClue == null ? null : new DepartmentClueConfiguration(dto.departmentClue.targetDepartmentId,
+                    dto.departmentClue.assignments?.Select(a => a == null ? null :
+                        new DepartmentCodeAssignment(a.departmentId, a.code))));
         }
     }
 }

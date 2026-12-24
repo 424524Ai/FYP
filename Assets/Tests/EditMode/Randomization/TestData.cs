@@ -6,6 +6,14 @@ namespace EscapeTheOffice.Randomization.Tests
 {
     internal static class TestData
     {
+        public static SpawnCatalogue CrossReferenceCatalogue() => new SpawnCatalogue(PuzzleCatalogue().Candidates.Concat(new[]
+        {
+            new SpawnCandidate("inspection_clue.open_office.filing_cabinet_02",ItemIds.InspectionClue,RoomIds.OpenOffice),
+            new SpawnCandidate("inspection_clue.meeting_room.storage_cabinet",ItemIds.InspectionClue,RoomIds.MeetingRoom),
+            new SpawnCandidate("inspection_clue.server_room.ups_top",ItemIds.InspectionClue,RoomIds.ServerRoom),
+            new SpawnCandidate("inspection_clue.reception.reception_desk_west",ItemIds.InspectionClue,RoomIds.Reception)
+        }),new[]{ItemIds.AccessCard,ItemIds.DrawerKey,ItemIds.InspectionClue});
+
         public static SpawnCatalogue PuzzleCatalogue()
         {
             return new SpawnCatalogue(Catalogue().Candidates.Concat(new[]
@@ -29,12 +37,12 @@ namespace EscapeTheOffice.Randomization.Tests
 
         public static RunConfiguration Valid()
         {
-            return new RunConfiguration(0, 1, 2, 2, ConfigurationVersions.CurrentScenario,
+            return new RunConfiguration(0, 2, 3, 3, ConfigurationVersions.CurrentScenario,
                 "0011", "1111", "00", "11", new[]
                 {
                     new ItemPlacement(ItemIds.AccessCard,
                         "access_card.open_office.desk_04_south", RoomIds.OpenOffice)
-                });
+                }, RunConfigurationGenerator.GenerateDepartmentClue(0, "00"));
         }
 
         public static RunConfiguration Copy(RunConfiguration c, int? seed = null,
@@ -45,7 +53,9 @@ namespace EscapeTheOffice.Randomization.Tests
             return new RunConfiguration(seed ?? c.Seed, generator ?? c.GeneratorVersion,
                 rules ?? c.RulesVersion, catalogue ?? c.CatalogueVersion, scenario ?? c.ScenarioId,
                 manager ?? c.ManagerKeypadPassword, container ?? c.AccessCardContainerPassword,
-                first ?? c.FirstTwoDigits, last ?? c.LastTwoDigits, placements ?? c.Placements);
+                first ?? c.FirstTwoDigits, last ?? c.LastTwoDigits, placements ?? c.Placements,
+                first != null && RunConfigurationValidator.IsDepartmentCode(first) ?
+                    RunConfigurationGenerator.GenerateDepartmentClue(seed ?? c.Seed, first) : c.DepartmentClue);
         }
     }
 }
