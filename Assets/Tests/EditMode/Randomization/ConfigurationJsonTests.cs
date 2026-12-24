@@ -19,8 +19,8 @@ namespace EscapeTheOffice.Randomization.Tests
             var result = RunConfigurationExport.FromDto(restored.configuration);
             Assert.That(result.Seed, Is.EqualTo(0));
             Assert.That(result.GeneratorVersion, Is.EqualTo(1));
-            Assert.That(result.RulesVersion, Is.EqualTo(1));
-            Assert.That(result.CatalogueVersion, Is.EqualTo(1));
+            Assert.That(result.RulesVersion, Is.EqualTo(2));
+            Assert.That(result.CatalogueVersion, Is.EqualTo(2));
             Assert.That(result.ManagerKeypadPassword, Is.EqualTo("0011"));
             Assert.That(result.FirstTwoDigits, Is.EqualTo("00"));
             Assert.That(result.Placements[0].SpawnPointId, Is.EqualTo(config.Placements[0].SpawnPointId));

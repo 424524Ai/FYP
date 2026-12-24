@@ -23,7 +23,7 @@ namespace EscapeTheOffice.Randomization.Tests
         [TestCase(null)]
         public void InvalidPasswordsAreRejected(string text)
         {
-            var c = new RunConfiguration(0, 1, 1, 1, ConfigurationVersions.FoundationScenario,
+            var c = new RunConfiguration(0, 1, 2, 2, ConfigurationVersions.CurrentScenario,
                 text, "1111", "00", "11", TestData.Valid().Placements);
             Assert.That(RunConfigurationValidator.Validate(c, TestData.Catalogue()).IsValid, Is.False);
         }
@@ -41,10 +41,10 @@ namespace EscapeTheOffice.Randomization.Tests
         public void MismatchedFragmentsAreRejected(string first, string last) =>
             AssertInvalid(TestData.Copy(TestData.Valid(), first: first, last: last));
 
-        [TestCase(2, 1, 1)]
-        [TestCase(1, 2, 1)]
+        [TestCase(2, 2, 2)]
         [TestCase(1, 1, 2)]
-        [TestCase(0, 1, 1)]
+        [TestCase(1, 2, 1)]
+        [TestCase(0, 2, 2)]
         public void UnsupportedVersionsAreRejected(int generator, int rules, int catalogue) =>
             AssertInvalid(TestData.Copy(TestData.Valid(), generator: generator, rules: rules, catalogue: catalogue));
 
@@ -62,7 +62,7 @@ namespace EscapeTheOffice.Randomization.Tests
         public void MissingAssignmentsAreRejected()
         {
             AssertInvalid(TestData.Copy(TestData.Valid(), placements: new ItemPlacement[0]));
-            AssertInvalid(new RunConfiguration(0, 1, 1, 1, ConfigurationVersions.FoundationScenario,
+            AssertInvalid(new RunConfiguration(0, 1, 2, 2, ConfigurationVersions.CurrentScenario,
                 "0011", "1111", "00", "11", null));
         }
 
@@ -128,7 +128,7 @@ namespace EscapeTheOffice.Randomization.Tests
             AssertCatalogueInvalid(new SpawnCatalogue(TestData.Catalogue().Candidates,
                 new[] { ItemIds.AccessCard, ItemIds.AccessCard }));
             AssertCatalogueInvalid(new SpawnCatalogue(TestData.Catalogue().Candidates,
-                new[] { ItemIds.AccessCard }, 2));
+                new[] { ItemIds.AccessCard }, 1));
         }
 
         private static void AssertInvalid(RunConfiguration c) =>

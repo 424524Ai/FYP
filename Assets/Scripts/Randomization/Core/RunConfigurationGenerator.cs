@@ -31,7 +31,7 @@ namespace EscapeTheOffice.Randomization
                 placements.Add(new ItemPlacement(item, selected.SpawnPointId, selected.RoomId));
             }
             return new RunConfiguration(seed, ConfigurationVersions.Generator, ConfigurationVersions.Rules,
-                catalogue.Version, ConfigurationVersions.FoundationScenario, managerText, containerText,
+                catalogue.Version, ConfigurationVersions.CurrentScenario, managerText, containerText,
                 managerText.Substring(0, 2), managerText.Substring(2, 2), placements);
         }
     }

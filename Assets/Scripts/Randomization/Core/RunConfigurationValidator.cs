@@ -97,7 +97,7 @@ namespace EscapeTheOffice.Randomization
                 config.CatalogueVersion != ConfigurationVersions.Catalogue ||
                 (catalogue != null && config.CatalogueVersion != catalogue.Version))
                 errors.Add("Unsupported configuration versions.");
-            if (config.ScenarioId != ConfigurationVersions.FoundationScenario)
+            if (config.ScenarioId != ConfigurationVersions.CurrentScenario)
                 errors.Add("Unsupported foundation scenario.");
             bool managerValid = IsPassword(config.ManagerKeypadPassword);
             if (!managerValid || !IsPassword(config.AccessCardContainerPassword))

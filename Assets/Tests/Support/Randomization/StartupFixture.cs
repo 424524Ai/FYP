@@ -126,6 +126,21 @@ namespace EscapeTheOffice.Randomization.Tests
             return key;
         }
 
+        public Transform AddDrawerKeyCandidates()
+        {
+            var data = InspectionFixture.Asset("DrawerKey");
+            var key = Pickup("Original DrawerKeyObject", data, new Vector3(3.1f, .76f, -2.65f));
+            var points = new[]
+            {
+                Point("drawer_key.open_office.desk_02_south", RoomIds.OpenOffice, data, new Vector3(3.1f, .76f, -2.65f)),
+                Point("drawer_key.meeting_room.table_south_east", RoomIds.MeetingRoom, data, new Vector3(1.1f, .76f, 9.95f)),
+                Point("drawer_key.server_room.maintenance_desk_west", RoomIds.ServerRoom, data, new Vector3(-10.35f, .76f, -2.8f)),
+                Point("drawer_key.reception.coffee_table_east", RoomIds.Reception, data, new Vector3(11.9f, .46f, -1.6f))
+            };
+            SetBindings(Points.Concat(points), new[] { Binding(Canonical, Card), Binding(data, key) });
+            return key;
+        }
+
         private GameObject Child(string name)
         {
             var child = new GameObject(name);
