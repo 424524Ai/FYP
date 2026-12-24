@@ -8,9 +8,9 @@ namespace EscapeTheOffice.Randomization
     public static class ConfigurationVersions
     {
         public const int Generator = 1;
-        public const int Rules = 1;
-        public const int Catalogue = 1;
-        public const string FoundationScenario = "FoundationAccessCardDemo";
+        public const int Rules = 2;
+        public const int Catalogue = 2;
+        public const string CurrentScenario = "KeyAndLockedDrawerDemo";
         public const string FullSolvability = "NotEvaluated";
     }
 

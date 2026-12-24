@@ -156,9 +156,9 @@ namespace EscapeTheOffice.Randomization.Tests
         {
             var c = RunConfigurationGenerator.Generate(0, TestData.Catalogue());
             Assert.That(c.GeneratorVersion, Is.EqualTo(1));
-            Assert.That(c.RulesVersion, Is.EqualTo(1));
-            Assert.That(c.CatalogueVersion, Is.EqualTo(1));
-            Assert.That(c.ScenarioId, Is.EqualTo("FoundationAccessCardDemo"));
+            Assert.That(c.RulesVersion, Is.EqualTo(2));
+            Assert.That(c.CatalogueVersion, Is.EqualTo(2));
+            Assert.That(c.ScenarioId, Is.EqualTo("KeyAndLockedDrawerDemo"));
         }
     }
 }

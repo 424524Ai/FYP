@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: ApprovedSeedPool
   m_EditorClassIdentifier: Assembly-CSharp::EscapeTheOffice.Randomization.Unity.ApprovedSeedPool
   generatorVersion: 1
-  rulesVersion: 1
-  catalogueVersion: 1
+  rulesVersion: 2
+  catalogueVersion: 2
   seeds: 

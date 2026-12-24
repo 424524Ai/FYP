@@ -1,10 +1,22 @@
 // Builds synthetic catalogues; these fixtures are not an approved release seed pool.
 using System.Collections.Generic;
+using System.Linq;
 
 namespace EscapeTheOffice.Randomization.Tests
 {
     internal static class TestData
     {
+        public static SpawnCatalogue PuzzleCatalogue()
+        {
+            return new SpawnCatalogue(Catalogue().Candidates.Concat(new[]
+            {
+                new SpawnCandidate("drawer_key.open_office.desk_02_south", ItemIds.DrawerKey, RoomIds.OpenOffice),
+                new SpawnCandidate("drawer_key.meeting_room.table_south_east", ItemIds.DrawerKey, RoomIds.MeetingRoom),
+                new SpawnCandidate("drawer_key.server_room.maintenance_desk_west", ItemIds.DrawerKey, RoomIds.ServerRoom),
+                new SpawnCandidate("drawer_key.reception.coffee_table_east", ItemIds.DrawerKey, RoomIds.Reception)
+            }), new[] { ItemIds.AccessCard, ItemIds.DrawerKey });
+        }
+
         public static SpawnCatalogue Catalogue()
         {
             return new SpawnCatalogue(new[]
@@ -17,7 +29,7 @@ namespace EscapeTheOffice.Randomization.Tests
 
         public static RunConfiguration Valid()
         {
-            return new RunConfiguration(0, 1, 1, 1, ConfigurationVersions.FoundationScenario,
+            return new RunConfiguration(0, 1, 2, 2, ConfigurationVersions.CurrentScenario,
                 "0011", "1111", "00", "11", new[]
                 {
                     new ItemPlacement(ItemIds.AccessCard,

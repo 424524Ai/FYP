@@ -3,6 +3,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
+using System;
+using EscapeTheOffice.Randomization;
+using EscapeTheOffice.Randomization.Unity;
 
 // Runs before gameplay Update so F/Esc cannot also drive world controls.
 [DefaultExecutionOrder(-1000)]
@@ -22,6 +25,8 @@ public sealed class ItemInspectionController : MonoBehaviour
     [SerializeField] private Camera inspectionCamera;
     [SerializeField] private Transform modelPivot;
     [SerializeField, Min(0.01f)] private float dragSensitivity = 0.3f;
+    [SerializeField] private GameSessionManager gameSession;
+    [SerializeField] private InspectionClueBinding[] clueBindings = new InspectionClueBinding[0];
 
     public bool IsInspecting { get; private set; }
     private GameObject modelInstance;
@@ -101,34 +106,51 @@ public sealed class ItemInspectionController : MonoBehaviour
             return false;
         }
 
-        int layer = LayerMask.NameToLayer("InspectionModel");
-        if (layer < 0) return false;
-        modelPivot.localRotation = Quaternion.identity;
-        modelInstance = Instantiate(item.inspectionPrefab, modelPivot, false);
-        modelInstance.name = item.itemName + " (Inspection)";
-        foreach (Transform child in modelInstance.GetComponentsInChildren<Transform>(true))
-            child.gameObject.layer = layer;
-        var renderers = modelInstance.GetComponentsInChildren<MeshRenderer>();
-        Bounds bounds = renderers[0].bounds;
-        foreach (var renderer in renderers)
+        string clueText;
+        if (!TryResolveClue(item, out clueText))
         {
-            bounds.Encapsulate(renderer.bounds);
-            renderer.shadowCastingMode = ShadowCastingMode.Off;
-            renderer.receiveShadows = false;
-        }
-        float diameter = bounds.extents.magnitude * 2f;
-        if (diameter <= 0.00001f)
-        {
-            Destroy(modelInstance);
-            modelInstance = null;
+            Debug.LogWarning("Inspection clue configuration is unavailable or invalid.", this);
             return false;
         }
-        // One uniform multiplier preserves every mesh's original proportions.
-        modelInstance.transform.localScale *= 1.6f / diameter;
-        bounds = renderers[0].bounds;
-        foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
-        modelInstance.transform.position += modelPivot.position - bounds.center;
-        modelPivot.localRotation = Quaternion.Euler(65f, 0f, 0f);
+
+        int layer = LayerMask.NameToLayer("InspectionModel");
+        if (layer < 0) return false;
+        Quaternion priorPivotRotation = modelPivot.localRotation;
+        modelPivot.localRotation = Quaternion.identity;
+        try
+        {
+            modelInstance = Instantiate(item.inspectionPrefab, modelPivot, false);
+            modelInstance.name = item.itemName + " (Inspection)";
+            if (clueText != null) InspectionCluePresentation.Populate(modelInstance, clueText);
+            foreach (Transform child in modelInstance.GetComponentsInChildren<Transform>(true))
+                child.gameObject.layer = layer;
+            var renderers = modelInstance.GetComponentsInChildren<MeshRenderer>();
+            Bounds bounds = renderers[0].bounds;
+            foreach (var renderer in renderers)
+            {
+                bounds.Encapsulate(renderer.bounds);
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
+            }
+            float diameter = bounds.extents.magnitude * 2f;
+            if (diameter <= 0.00001f)
+            {
+                throw new InvalidOperationException("Inspection geometry has no usable bounds.");
+            }
+            // One uniform multiplier preserves every mesh's original proportions.
+            modelInstance.transform.localScale *= 1.6f / diameter;
+            bounds = renderers[0].bounds;
+            foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+            modelInstance.transform.position += modelPivot.position - bounds.center;
+            modelPivot.localRotation = Quaternion.Euler(65f, 0f, 0f);
+        }
+        catch (Exception)
+        {
+            ReleaseModel();
+            modelPivot.localRotation = priorPivotRotation;
+            Debug.LogWarning("Inspection model initialization failed.", this);
+            return false;
+        }
 
         movementWasEnabled = playerMovement.enabled;
         lookWasEnabled = playerLook.enabled;
@@ -164,14 +186,34 @@ public sealed class ItemInspectionController : MonoBehaviour
     {
         IsInspecting = false;
         dragging = false;
-        if (modelInstance != null)
-        {
-            modelInstance.SetActive(false);
-            Destroy(modelInstance);
-            modelInstance = null;
-        }
+        ReleaseModel();
         if (inspectionPanel != null) inspectionPanel.SetActive(false);
         if (inspectionCamera != null) inspectionCamera.enabled = false;
+    }
+
+    private void ReleaseModel()
+    {
+        if (modelInstance == null) return;
+        modelInstance.SetActive(false);
+        if (Application.isPlaying) Destroy(modelInstance);
+        else DestroyImmediate(modelInstance);
+        modelInstance = null;
+    }
+
+    private bool TryResolveClue(ItemData item, out string content)
+    {
+        content = null;
+        InspectionClueBinding match = null;
+        foreach (var binding in clueBindings ?? new InspectionClueBinding[0])
+        {
+            if (binding == null || binding.item != item) continue;
+            if (match != null) return false;
+            match = binding;
+        }
+        if (match == null) return true;
+        return gameSession != null && gameSession.IsReady && gameSession.CurrentValidation != null &&
+            gameSession.CurrentValidation.IsValid && InspectionClueText.TryFormat(
+                gameSession.CurrentConfiguration, match.source, out content);
     }
 
     private void RestoreInput()
