@@ -91,7 +91,7 @@ public sealed class ItemInspectionController : MonoBehaviour
 
     public bool TryInspectSelected()
     {
-        if (IsInspecting || restorePending || inventory == null) return false;
+        if (!isActiveAndEnabled || IsInspecting || restorePending || inventory == null) return false;
         int index = inventory.SelectedIndex;
         if (index < 0 || index >= inventory.Items.Count) return false;
         ItemData item = inventory.Items[index];
