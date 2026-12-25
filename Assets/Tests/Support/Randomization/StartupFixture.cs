@@ -84,7 +84,9 @@ namespace EscapeTheOffice.Randomization.Tests
 
         public static void Set(object target, string field, object value)
         {
-            var member = target.GetType().GetField(field, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            FieldInfo member = null;
+            for (var type = target.GetType(); type != null && member == null; type = type.BaseType)
+                member = type.GetField(field, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
             if (member == null) throw new MissingFieldException(target.GetType().Name, field);
             member.SetValue(target, value);
         }

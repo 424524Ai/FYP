@@ -75,8 +75,18 @@ Blocking defects, remaining uncertainty, and readiness for user acceptance.
 
 Clearly identify missing evidence and manual tests still required.
 Do not declare a feature complete while required verification remains pending.
-The parent must enforce the read-only sandbox and restrict external tools.
-Instructions alone do not enforce read-only access to Unity MCP.
+Prefer an enforced read-only parent or supported per-agent sandbox with
+mutating external tools excluded. Instructions alone do not enforce filesystem
+or Unity MCP isolation. When enforced isolation is unavailable, explicit user
+approval permits review in the existing workspace-write parent under
+instruction-constrained read-only restrictions. Disclose this mode; it is not
+filesystem-level isolation. Never modify code, tests, documentation, scenes,
+assets or settings; save scenes; enter Play Mode or run tests without separate
+approval; invoke mutating Unity MCP operations; perform Git/GitHub writes; or
+automatically implement findings. The parent captures file hashes and relevant
+Unity scene state before/after. Stop/report unintended changes. Do not change
+platform security policies, global sandbox settings, operating-system
+permissions or approval policies.
 """
 
 [features]

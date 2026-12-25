@@ -133,3 +133,36 @@ Implementation and verification results will be recorded separately in the corre
 The Cross-reference Puzzle is implemented on `feature/inspection-clue-puzzle`. Recorded verification is 165/165 Edit Mode tests, 21/21 Play Mode integration tests and 80/80 user-confirmed manual checks. See [the implementation development log](development-logs/inspection-clue-puzzle.md) for methods, historical failures/corrections, acceptance and limitations. Manual results were supplied and confirmed by the user; independent Code Review was not performed. Full puzzle-chain solvability remains NotEvaluated.
 
 The Company Logo Sliding Puzzle remains an **approved future feature, not implemented**. Current Drawer Note availability remains gated only by the existing key/drawer interaction; sliding-puzzle completion gating has not been added. Manager's Office keypad and later progression also remain unimplemented. The original decision and its future-facing wording above are preserved; this status note does not claim complete-game progression or release readiness.
+
+---
+
+## DD-002 — Preserve Fragment Branches and Move Sliding Verification to the Computer
+
+**Date:** 25 December 2026
+
+**Status:** Approved design revision. Implementation/verification evidence belongs in feature development logs.
+
+This decision supersedes DD-001's proposed sliding-puzzle gate for the Drawer Note; DD-001 remains historical documentation.
+
+### Revised progression and rationale
+
+Preserve both implemented independent password-fragment puzzles unchanged:
+
+- Cross-reference: collect/inspect the Security Memo, identify its target department, and match the Reception Department Directory code to FirstTwoDigits.
+- Key/drawer: collect/select the Drawer Key, unlock/open the drawer, collect the Drawer Note and inspect LastTwoDigits.
+
+The Company Logo Sliding Puzzle will instead provide security verification for the Manager's Computer in a later feature. Keeping the working fragment branches intact supports a reliable playable progression while placing the future spatial puzzle at a distinct later stage. It will not gate Drawer Note availability.
+
+### Approved development order
+
+1. Manager's Office Keypad & Door Unlock.
+2. Computer Login & Company Logo Sliding Puzzle.
+3. Locked Container.
+4. Main Exit & Game Completion.
+5. Remaining game systems.
+
+### Technical scope and preserved constraints
+
+The keypad consumes the existing validated immutable ManagerKeypadPassword. Shared physical door behavior uses LockableDoor; Access Card and password authentication remain separate. Existing fragment puzzles, selected-item behavior, leading zeros, deterministic generation/streams/catalogue and office layout are preserved. Either fragment branch may be completed first; no clue is locked behind its own prerequisite. Puzzle UI does not pause Time.timeScale, allowing the future timer to continue.
+
+Current keypad work does not implement computer login, sliding tiles, final logo art, a lockbox/container, Timer or complete New Game/Restart. Future computer/sliding-puzzle details require their own investigation and approval. The Approved Seed Pool remains empty and full puzzle-chain solvability remains NotEvaluated. GDD/roadmap synchronization is separate work.

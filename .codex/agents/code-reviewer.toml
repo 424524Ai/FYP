@@ -33,8 +33,17 @@ Review approval alone does not authorize Git commands.
 Do not launch Unity, enter Play Mode, request compilation, run tests that write
 project state, install dependencies, or invoke mutating external tools.
 Inspect existing verification evidence and report checks not performed.
-The parent must enforce a read-only sandbox and exclude mutating MCP tools;
-this custom agent file cannot impose a separate sandbox.
+Prefer an enforced read-only parent or supported per-agent sandbox with
+mutating external tools excluded. This custom agent file cannot impose isolation.
+When enforced isolation is unavailable, explicit user approval permits review
+in the existing workspace-write parent under instruction-constrained read-only
+restrictions. Disclose that mode; it is not filesystem-level isolation. Never
+modify code, tests, documentation, scenes, assets or settings; save scenes;
+enter Play Mode or run tests without separate approval; invoke mutating Unity
+MCP operations; perform Git/GitHub writes; or automatically implement findings.
+The parent captures file hashes and relevant Unity scene state before/after.
+Stop/report unintended changes. Do not change platform security policies,
+global sandbox settings, operating-system permissions or approval policies.
 
 Support each finding with a concrete trigger, impact, and file/line evidence.
 Separate confirmed defects from questions and unverified risks. Never invent
