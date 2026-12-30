@@ -63,7 +63,7 @@ namespace EscapeTheOffice.Randomization.Tests
             if (defect == "null row") rows[0] = null;
             var invalid = new RunConfiguration(c.Seed,c.GeneratorVersion,c.RulesVersion,c.CatalogueVersion,c.ScenarioId,
                 c.ManagerKeypadPassword,c.AccessCardContainerPassword,c.FirstTwoDigits,c.LastTwoDigits,c.Placements,
-                new DepartmentClueConfiguration(target,rows));
+                new DepartmentClueConfiguration(target,rows), c.LogoPuzzle);
             Assert.That(RunConfigurationValidator.Validate(invalid, TestData.Catalogue()).IsValid, Is.False);
         }
 
@@ -72,7 +72,7 @@ namespace EscapeTheOffice.Randomization.Tests
         {
             var c=TestData.Valid();
             var invalid=new RunConfiguration(c.Seed,c.GeneratorVersion,c.RulesVersion,c.CatalogueVersion,c.ScenarioId,
-                c.ManagerKeypadPassword,c.AccessCardContainerPassword,c.FirstTwoDigits,c.LastTwoDigits,c.Placements);
+                c.ManagerKeypadPassword,c.AccessCardContainerPassword,c.FirstTwoDigits,c.LastTwoDigits,c.Placements, null, c.LogoPuzzle);
             Assert.That(RunConfigurationValidator.Validate(invalid,TestData.Catalogue()).IsValid,Is.False);
         }
 

@@ -7,10 +7,10 @@ namespace EscapeTheOffice.Randomization
 {
     public static class ConfigurationVersions
     {
-        public const int Generator = 2;
-        public const int Rules = 3;
+        public const int Generator = 3;
+        public const int Rules = 4;
         public const int Catalogue = 3;
-        public const string CurrentScenario = "DepartmentCrossReferenceDemo";
+        public const string CurrentScenario = "ManagersComputerLogoDemo";
         public const string FullSolvability = "NotEvaluated";
     }
 
@@ -41,11 +41,13 @@ namespace EscapeTheOffice.Randomization
         public string LastTwoDigits { get; }
         public IReadOnlyList<ItemPlacement> Placements { get; }
         public DepartmentClueConfiguration DepartmentClue { get; }
+        public LogoPuzzleConfiguration LogoPuzzle { get; }
 
         public RunConfiguration(int seed, int generatorVersion, int rulesVersion,
             int catalogueVersion, string scenarioId, string managerKeypadPassword,
             string accessCardContainerPassword, string firstTwoDigits, string lastTwoDigits,
-            IEnumerable<ItemPlacement> placements, DepartmentClueConfiguration departmentClue = null)
+            IEnumerable<ItemPlacement> placements, DepartmentClueConfiguration departmentClue = null,
+            LogoPuzzleConfiguration logoPuzzle = null)
         {
             Seed = seed;
             GeneratorVersion = generatorVersion;
@@ -57,6 +59,7 @@ namespace EscapeTheOffice.Randomization
             FirstTwoDigits = firstTwoDigits;
             LastTwoDigits = lastTwoDigits;
             DepartmentClue = departmentClue;
+            LogoPuzzle = logoPuzzle;
             // Copy at the boundary; callers cannot mutate the published collection.
             Placements = placements == null ? null :
                 new ReadOnlyCollection<ItemPlacement>(new List<ItemPlacement>(placements));

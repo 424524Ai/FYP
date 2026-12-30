@@ -124,6 +124,7 @@ namespace EscapeTheOffice.Randomization
                 errors.Add("Keypad clue fragments do not match.");
             if (!IsDepartmentClueValid(config.DepartmentClue, config.FirstTwoDigits))
                 errors.Add("Department clue data is missing or invalid.");
+            errors.AddRange(LogoPuzzleValidator.Validate(config.LogoPuzzle));
 
             if (config.Placements == null) errors.Add("Item assignments are required.");
             else

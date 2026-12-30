@@ -37,12 +37,12 @@ namespace EscapeTheOffice.Randomization.Tests
 
         public static RunConfiguration Valid()
         {
-            return new RunConfiguration(0, 2, 3, 3, ConfigurationVersions.CurrentScenario,
+            return new RunConfiguration(0, 3, 4, 3, ConfigurationVersions.CurrentScenario,
                 "0011", "1111", "00", "11", new[]
                 {
                     new ItemPlacement(ItemIds.AccessCard,
                         "access_card.open_office.desk_04_south", RoomIds.OpenOffice)
-                }, RunConfigurationGenerator.GenerateDepartmentClue(0, "00"));
+                }, RunConfigurationGenerator.GenerateDepartmentClue(0, "00"), LogoPuzzleGenerator.Generate(0));
         }
 
         public static RunConfiguration Copy(RunConfiguration c, int? seed = null,
@@ -55,7 +55,7 @@ namespace EscapeTheOffice.Randomization.Tests
                 manager ?? c.ManagerKeypadPassword, container ?? c.AccessCardContainerPassword,
                 first ?? c.FirstTwoDigits, last ?? c.LastTwoDigits, placements ?? c.Placements,
                 first != null && RunConfigurationValidator.IsDepartmentCode(first) ?
-                    RunConfigurationGenerator.GenerateDepartmentClue(seed ?? c.Seed, first) : c.DepartmentClue);
+                    RunConfigurationGenerator.GenerateDepartmentClue(seed ?? c.Seed, first) : c.DepartmentClue, c.LogoPuzzle);
         }
     }
 }

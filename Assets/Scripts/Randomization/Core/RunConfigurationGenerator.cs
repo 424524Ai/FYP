@@ -33,7 +33,7 @@ namespace EscapeTheOffice.Randomization
             return new RunConfiguration(seed, ConfigurationVersions.Generator, ConfigurationVersions.Rules,
                 catalogue.Version, ConfigurationVersions.CurrentScenario, managerText, containerText,
                 managerText.Substring(0, 2), managerText.Substring(2, 2), placements,
-                GenerateDepartmentClue(seed, managerText.Substring(0, 2)));
+                GenerateDepartmentClue(seed, managerText.Substring(0, 2)), LogoPuzzleGenerator.Generate(seed));
         }
 
         public static DepartmentClueConfiguration GenerateDepartmentClue(int seed, string correctCode)

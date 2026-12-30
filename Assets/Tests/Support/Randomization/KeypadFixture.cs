@@ -28,7 +28,7 @@ namespace EscapeTheOffice.Randomization.Tests
             Door=doorObject.AddComponent(StartupFixture.GameplayType("KeypadDoorController"));
             StartupFixture.Set(Door,"doorRenderer",DoorRenderer);StartupFixture.Set(Door,"blockingCollider",DoorCollider);
             StartupFixture.Set(Door,"gameSession",Inspection.Startup.Session);doorObject.SetActive(true);
-            EventSystem=Inspection.Child("EventSystem").AddComponent(Type.GetType("UnityEngine.EventSystems.EventSystem, UnityEngine.UI",true));
+            EventSystem=Inspection.Startup.Computer.EventSystem;
             UIObject=Inspection.Child("Keypad controller",true);UIObject.SetActive(false);
             Panel=Child("Panel",UIObject.transform);
             Display=Child("Input",Panel.transform).AddComponent(Type.GetType("TMPro.TextMeshProUGUI, Unity.TextMeshPro",true));

@@ -166,3 +166,21 @@ The Company Logo Sliding Puzzle will instead provide security verification for t
 The keypad consumes the existing validated immutable ManagerKeypadPassword. Shared physical door behavior uses LockableDoor; Access Card and password authentication remain separate. Existing fragment puzzles, selected-item behavior, leading zeros, deterministic generation/streams/catalogue and office layout are preserved. Either fragment branch may be completed first; no clue is locked behind its own prerequisite. Puzzle UI does not pause Time.timeScale, allowing the future timer to continue.
 
 Current keypad work does not implement computer login, sliding tiles, final logo art, a lockbox/container, Timer or complete New Game/Restart. Future computer/sliding-puzzle details require their own investigation and approval. The Approved Seed Pool remains empty and full puzzle-chain solvability remains NotEvaluated. GDD/roadmap synchronization is separate work.
+
+---
+
+## DD-003 — Nexora Computer Verification and Password-only Reward
+
+**Date:** 26 December 2026
+
+**Status:** Approved design; implementation and actual verification evidence recorded separately in the Manager's Computer development log. Earlier DD-001/DD-002 are preserved historically.
+
+The Manager's Computer security check is a 3 x 3 logo sliding puzzle with eight fixed-orientation image tiles and one empty cell. The full user-selected original AI-generated Nexora Technologies logo is displayed on the existing Reception mounting surface. There is no solved-image preview in the unsolved computer UI. The source image is imported unchanged and shared between reference and tiles.
+
+Initial boards are immutable pre-generated Run Configuration data. PCG32 stream 57 is independent of passwords (54), item placement (55) and department clues (56). Legal-move generation uses 18 moves, no immediate reversal, Manhattan 8–12, at most 32 attempts, and a deterministic selection among four distinct verified fallback layouts. Independent permutation/parity/witness checks reject invalid boards. Known paths are at most 18 moves, not claimed optimal distances or proof of subjective difficulty. Versions become Generator 3 / Rules 4 / Catalogue 3, scenario ManagersComputerLogoDemo; legacy generated fields remain unchanged.
+
+Mutable puzzle progress is separate from configuration. Exit/resume retains progress; Reset restores the initial board before completion; completion is latched for the run, disables Reset/movement and reopens the unlocked information view. Fresh scene loading creates fresh state; coordinated New Game/Restart remains separate work. Modal interaction does not pause Time.timeScale.
+
+The approved reward **withholds Access Card room, Spawn Point, container location, internal IDs and seed/debug information**. It reveals only the current configuration's four-digit container password and its emergency Access Card purpose after successful verification, preserving leading zeros. This supersedes the earlier computer-location presentation proposal for this feature. The player must independently explore to find the future container, supporting later environmental storytelling and optional lore/Easter eggs without implementing those systems now.
+
+The intended progression remains fragment puzzles -> Manager keypad -> computer verification -> Locked Container -> Access Card -> Main Exit. The Locked Container is not implemented: the card remains at its existing randomized surface position, no pickup restriction or final container assignment is introduced, and the displayed password has no container consumer yet. Existing drawer-note availability, door authentication and clue puzzles remain unchanged. Full puzzle-chain solvability remains NotEvaluated; Approved Seed Pool remains empty. GDD/roadmap synchronization and future timer/menu/completion/restart features are outside this decision's implementation scope.

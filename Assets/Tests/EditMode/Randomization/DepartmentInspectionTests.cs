@@ -72,7 +72,7 @@ namespace EscapeTheOffice.Randomization.Tests
         public void MissingDepartmentDataCannotProduceHint()
         {
             var c=TestData.Valid();var invalid=new RunConfiguration(c.Seed,c.GeneratorVersion,c.RulesVersion,c.CatalogueVersion,c.ScenarioId,
-                c.ManagerKeypadPassword,c.AccessCardContainerPassword,c.FirstTwoDigits,c.LastTwoDigits,c.Placements);
+                c.ManagerKeypadPassword,c.AccessCardContainerPassword,c.FirstTwoDigits,c.LastTwoDigits,c.Placements, null, c.LogoPuzzle);
             string text;Assert.That(InspectionClueText.TryFormat(invalid,InspectionClueSource.DepartmentHint,out text),Is.False);
             Assert.That(text,Is.Null);
         }

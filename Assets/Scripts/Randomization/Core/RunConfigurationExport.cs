@@ -27,6 +27,15 @@ namespace EscapeTheOffice.Randomization
     }
 
     [Serializable]
+    public sealed class LogoPuzzleDto
+    {
+        public int[] initialCells;
+        public int[] witness;
+        public int attempts;
+        public int fallbackIndex;
+    }
+
+    [Serializable]
     public sealed class RunConfigurationDto
     {
         public int seed;
@@ -40,6 +49,7 @@ namespace EscapeTheOffice.Randomization
         public string lastTwoDigits;
         public PlacementDto[] placements;
         public DepartmentClueDto departmentClue;
+        public LogoPuzzleDto logoPuzzle;
     }
 
     [Serializable]
@@ -81,6 +91,11 @@ namespace EscapeTheOffice.Randomization
                     accessCardContainerPassword = config.AccessCardContainerPassword,
                     firstTwoDigits = config.FirstTwoDigits,
                     lastTwoDigits = config.LastTwoDigits,
+                    logoPuzzle = config.LogoPuzzle == null ? null : new LogoPuzzleDto
+                    {
+                        initialCells = config.LogoPuzzle.InitialCells?.ToArray(), witness = config.LogoPuzzle.Witness?.ToArray(),
+                        attempts = config.LogoPuzzle.Attempts, fallbackIndex = config.LogoPuzzle.FallbackIndex
+                    },
                     departmentClue = config.DepartmentClue == null ? null : new DepartmentClueDto
                     {
                         targetDepartmentId = config.DepartmentClue.TargetDepartmentId,
@@ -109,7 +124,9 @@ namespace EscapeTheOffice.Randomization
                     new ItemPlacement(p.itemId, p.spawnPointId, p.roomId)),
                 dto.departmentClue == null ? null : new DepartmentClueConfiguration(dto.departmentClue.targetDepartmentId,
                     dto.departmentClue.assignments?.Select(a => a == null ? null :
-                        new DepartmentCodeAssignment(a.departmentId, a.code))));
+                        new DepartmentCodeAssignment(a.departmentId, a.code))),
+                dto.logoPuzzle == null ? null : new LogoPuzzleConfiguration(dto.logoPuzzle.initialCells,
+                    dto.logoPuzzle.witness, dto.logoPuzzle.attempts, dto.logoPuzzle.fallbackIndex));
         }
     }
 }

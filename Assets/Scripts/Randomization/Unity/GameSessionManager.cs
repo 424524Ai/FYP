@@ -16,6 +16,7 @@ namespace EscapeTheOffice.Randomization.Unity
         [SerializeField] private Behaviour[] startupInputComponents = new Behaviour[0];
         [SerializeField] private InventoryUI hotbar;
         [SerializeField] private DepartmentDirectoryPresenter departmentDirectory;
+        [SerializeField] private ComputerPuzzleController computerPuzzle;
 
         private static int? previousSeed;
         public RunConfiguration CurrentConfiguration { get; private set; }
@@ -53,6 +54,8 @@ namespace EscapeTheOffice.Randomization.Unity
                 // Build and validate every directory mesh before any item Transform is moved.
                 if (!departmentDirectory.TryPrepare(configuration, out error))
                     throw new InvalidOperationException(error);
+                if (!computerPuzzle.TryPrepare(configuration, out error))
+                    throw new InvalidOperationException(error);
                 if (!itemSpawner.TryApply(configuration, out error))
                     throw new InvalidOperationException(error);
                 CurrentConfiguration = configuration;
@@ -71,6 +74,7 @@ namespace EscapeTheOffice.Randomization.Unity
             {
                 StartupError = exception.Message;
                 if (departmentDirectory != null) departmentDirectory.Clear();
+                if (computerPuzzle != null) computerPuzzle.ClearFailedPreparation();
                 // Fail closed; do not restore gameplay input after rejected initialization.
                 // Also cover a damaged gate list; discovery here never participates in generation.
                 foreach (var root in gameObject.scene.GetRootGameObjects())
@@ -131,6 +135,8 @@ namespace EscapeTheOffice.Randomization.Unity
                     throw new InvalidOperationException(error);
                 if (departmentDirectory == null || !departmentDirectory.CanInitialize(configuration, out error))
                     throw new InvalidOperationException(error ?? "Department Directory reference is missing.");
+                if (computerPuzzle == null || !computerPuzzle.CanInitialize(configuration, out error))
+                    throw new InvalidOperationException(error ?? "Computer puzzle reference is missing.");
                 return true;
             }
             catch (Exception exception)

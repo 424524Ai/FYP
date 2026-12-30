@@ -136,7 +136,8 @@ public sealed class KeypadUIController : MonoBehaviour
     {
         if (restorePending) RestoreInput();
         // Match inspection's Editor Esc workaround without touching ongoing input ownership.
-        if (!IsOpen && Time.frameCount <= restoreCursorThroughFrame && (inspection == null || !inspection.IsInspecting))
+        if (!IsOpen && Time.frameCount <= restoreCursorThroughFrame && playerInteraction != null && playerInteraction.enabled &&
+            (inspection == null || !inspection.IsInspecting))
         { Cursor.lockState = priorCursorLock; Cursor.visible = priorCursorVisible; }
     }
     private void RestoreInput()
