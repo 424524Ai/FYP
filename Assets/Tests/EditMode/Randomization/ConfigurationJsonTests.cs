@@ -18,8 +18,8 @@ namespace EscapeTheOffice.Randomization.Tests
             var restored = JsonUtility.FromJson<ConfigurationExportDocument>(json);
             var result = RunConfigurationExport.FromDto(restored.configuration);
             Assert.That(result.Seed, Is.EqualTo(0));
-            Assert.That(result.GeneratorVersion, Is.EqualTo(2));
-            Assert.That(result.RulesVersion, Is.EqualTo(3));
+            Assert.That(result.GeneratorVersion, Is.EqualTo(3));
+            Assert.That(result.RulesVersion, Is.EqualTo(4));
             Assert.That(result.CatalogueVersion, Is.EqualTo(3));
             Assert.That(result.ManagerKeypadPassword, Is.EqualTo("0011"));
             Assert.That(result.FirstTwoDigits, Is.EqualTo("00"));

@@ -24,6 +24,7 @@ namespace EscapeTheOffice.Randomization.Tests
         public readonly Behaviour Hotbar;
         public readonly ScriptableObject Canonical;
         public readonly Component Directory;
+        public readonly ComputerStartupBindings Computer;
         private readonly List<ScriptableObject> ownedData = new List<ScriptableObject>();
         private readonly bool preview;
 
@@ -78,6 +79,7 @@ namespace EscapeTheOffice.Randomization.Tests
             Directory = presenter;
             Set(presenter, "textAnchor", anchor.transform); Set(presenter, "backplate", renderer);
             Set(Session, "departmentDirectory", presenter);
+            Computer = new ComputerStartupBindings(this);
         }
 
         public static Type GameplayType(string name) => Type.GetType(name + ", Assembly-CSharp", true);
@@ -229,6 +231,7 @@ namespace EscapeTheOffice.Randomization.Tests
         {
             // Deactivate synchronously so incomplete fixture UI/input never reaches Start/Update.
             Root.SetActive(false);
+            Computer.Dispose();
             foreach (var data in ownedData)
                 if (Application.isPlaying) UnityEngine.Object.Destroy(data);
                 else UnityEngine.Object.DestroyImmediate(data);

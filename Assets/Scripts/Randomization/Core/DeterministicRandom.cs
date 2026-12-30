@@ -13,6 +13,7 @@ namespace EscapeTheOffice.Randomization
         public const ulong PasswordStream = 54UL;
         public const ulong PlacementStream = 55UL;
         public const ulong DepartmentStream = 56UL;
+        public const ulong LogoStream = 57UL;
         private ulong state;
         private readonly ulong increment;
 
